@@ -4,17 +4,13 @@
 
 | Gradle (Kotlin DSL) | Maven |
 | --- | --- |
-|```kotlin
-dependencies {
-    implementation("io.github.admiralxy:jpa-cache-core:1.0.7")
-}
-```|```xml
+|implementation("io.github.admiralxy:jpa-cache-core:1.0.7")|
 <dependency>
   <groupId>io.github.admiralxy</groupId>
   <artifactId>jpa-cache-core</artifactId>
   <version>1.0.7</version>
 </dependency>
-```|
+|
 
 ### 2 — Minimal Spring configuration  
 
