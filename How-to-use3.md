@@ -6,7 +6,7 @@ All properties live in `JpaCacheSettings` (builder pattern). Defaults are shown:
 
 | Property | Type | Default | Meaning |
 |----------|------|---------|---------|
-| `evictionPolicy` | `EvictionPolicy` (`LRU`, `LFU`, `FIFO`) | `LRU` | Eviction strategy applied when maxSize is exceeded. |
+| `evictionPolicy` | `EvictionPolicy` | `LRU` | Eviction strategy applied when maxSize is exceeded. |
 | `maxSize` | `int` | `10 000` | Hard limit for entries per region |
 | `ttl` | `Duration` | `5 minutes` | Time‑to‑live for an entry |
 | `prefix` | `String` | `"jpa:"` | Region name prefix that targets `JpaCacheManager` |
