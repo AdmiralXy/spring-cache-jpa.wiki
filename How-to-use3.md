@@ -4,8 +4,7 @@
 
 | Gradle (Kotlin DSL) | Maven |
 | --- | --- |
-|implementation("io.github.admiralxy:jpa-cache-core:1.0.7")|
-<dependency>
+|implementation("io.github.admiralxy:jpa-cache-core:1.0.7")|<dependency>
   <groupId>io.github.admiralxy</groupId>
   <artifactId>jpa-cache-core</artifactId>
   <version>1.0.7</version>
