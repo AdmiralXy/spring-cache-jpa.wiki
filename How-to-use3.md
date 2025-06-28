@@ -1,3 +1,73 @@
+# Quick start
+
+### 1 — Add the dependency  
+
+| Gradle (Kotlin DSL) | Maven |
+| --- | --- |
+|```kotlin
+dependencies {
+    implementation("io.github.admiralxy:jpa-cache-core:1.0.7")
+}
+```|```xml
+<dependency>
+  <groupId>io.github.admiralxy</groupId>
+  <artifactId>jpa-cache-core</artifactId>
+  <version>1.0.7</version>
+</dependency>
+```|
+
+### 2 — Minimal Spring configuration  
+
+```java
+@Configuration
+@EnableCaching
+@EntityScan("io.github.admiralxy.cache.jpa.api.entity")
+class JpaCacheConfig {
+
+  @Bean CacheSerializer serializer(ObjectMapper m) {
+    return new JacksonSerializer(m);           // JSON (de)serializer
+  }
+
+  @Bean JpaCacheSettings settings() {
+    return JpaCacheSettings.builder().build(); // accept all defaults
+  }
+
+  @Bean JpaCacheManager jpaCacheManager(
+          EntityManager em,
+          PlatformTransactionManager tx,
+          CacheSerializer ser,
+          JpaCacheSettings st) {
+    return new JpaCacheManager(em, tx, ser, st);
+  }
+
+  @Bean(destroyMethod = "close")               // cleans TTL‑expired rows
+  LeaderTtlCleaner cleaner(EntityManager em,
+                           PlatformTransactionManager tx,
+                           JpaCacheManager mgr,
+                           JpaCacheSettings st) {
+    return new LeaderTtlCleaner(em, tx, mgr, st);
+  }
+
+  /* Optional: in‑memory fallback */
+  @Primary
+  @Bean CacheManager cacheManager(JpaCacheManager jdbc,
+                                  CaffeineCacheManager caffeine) {
+    return new CompositeCacheManager(jdbc, caffeine);
+  }
+}
+```
+
+*The built‑in Liquibase changelog `classpath:/db/changelog/jdbc-cache-changelog.yaml` creates the tables automatically.*
+
+### 3 — Use it
+
+```java
+@Cacheable(value = "jpa:users", key = "#userId")
+public User findUser(String userId) { … }
+```
+
+That’s it—no further code changes are required.
+
 # Configuration
 
 ### Values
