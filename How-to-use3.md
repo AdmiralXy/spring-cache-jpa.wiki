@@ -48,7 +48,7 @@ class JpaCacheConfig {
     return new LeaderTtlCleaner(em, tx, mgr, st);
   }
 
-  /* Optional: in‑memory fallback */
+  /* CaffeineCacheManager is optional as in‑memory fallback */
   @Primary
   @Bean CacheManager cacheManager(JpaCacheManager jdbc,
                                   CaffeineCacheManager caffeine) {
