@@ -1,6 +1,6 @@
 # Quick start
 
-### 1 — Add the dependency Gradle
+### 1 — Add dependency
 
 Maven
 ```xml
