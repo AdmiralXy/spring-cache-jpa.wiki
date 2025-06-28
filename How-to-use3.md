@@ -1,17 +1,24 @@
 # Quick start
 
-### 1 — Add the dependency  
+### 1 — Add the dependency Gradle
 
-| Gradle (Kotlin DSL) | Maven |
-| --- | --- |
-|implementation("io.github.admiralxy:jpa-cache-core:1.0.7")|<dependency>
-  <groupId>io.github.admiralxy</groupId>
-  <artifactId>jpa-cache-core</artifactId>
-  <version>1.0.7</version>
+#### Add the dependency Maven
+
+```xml
+<dependency>
+    <groupId>io.github.admiralxy</groupId>
+    <artifactId>jpa-cache-core</artifactId>
+    <version><!-- actual version --></version>
 </dependency>
-|
+```
 
-### 2 — Minimal Spring configuration  
+#### Add the dependency Gradle
+
+```groovy
+implementation "io.github.admiralxy:jpa-cache-core:1.0.7"
+```
+
+### 2 — Minimal Spring configuration
 
 ```java
 @Configuration
