@@ -2,8 +2,7 @@
 
 ### 1 — Add the dependency Gradle
 
-#### Add the dependency Maven
-
+Maven
 ```xml
 <dependency>
     <groupId>io.github.admiralxy</groupId>
@@ -12,8 +11,7 @@
 </dependency>
 ```
 
-#### Add the dependency Gradle
-
+Gradle
 ```groovy
 implementation "io.github.admiralxy:jpa-cache-core:1.0.7"
 ```
