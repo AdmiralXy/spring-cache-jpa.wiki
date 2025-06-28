@@ -1,8 +1,9 @@
-# Quick start
+# Quick Start
 
-### Add dependency
+### Add Dependency
 
-Maven
+**Maven**
+
 ```xml
 <dependency>
     <groupId>io.github.admiralxy</groupId>
@@ -11,12 +12,13 @@ Maven
 </dependency>
 ```
 
-Gradle
+**Gradle**
+
 ```groovy
 implementation "io.github.admiralxy:jpa-cache-core:1.0.7"
 ```
 
-### Minimal Spring configuration
+### Minimal Spring Configuration
 
 ```java
 @Configuration
@@ -57,9 +59,15 @@ class JpaCacheConfig {
 }
 ```
 
-*The built‑in Liquibase changelog `classpath:/db/changelog/jdbc-cache-changelog.yaml` creates the tables automatically.*
+*The built-in Liquibase changelog `classpath:/db/changelog/jdbc-cache-changelog.yaml` creates the tables automatically. Remember to include this changelog in your master Liquibase changelog, for example:*
 
-### Use it
+```yaml
+databaseChangeLog:
+  - include:
+      file: classpath:/db/changelog/jdbc-cache-changelog.yaml
+```
+
+### Use It
 
 ```java
 @Cacheable(value = "jpa:users", key = "#userId")
@@ -74,18 +82,18 @@ That’s it—no further code changes are required.
 
 All properties live in `JpaCacheSettings` (builder pattern). Defaults are shown:
 
-| Property | Type | Default | Meaning |
-|----------|------|---------|---------|
-| `evictionPolicy` | `EvictionPolicy` | `LRU` | Eviction strategy applied when maxSize is exceeded. |
-| `maxSize` | `int` | `10 000` | Hard limit for entries per region |
-| `ttl` | `Duration` | `5 minutes` | Time‑to‑live for an entry |
-| `prefix` | `String` | `"jpa:"` | Region name prefix that targets `JpaCacheManager` |
-| `leaderLeaseDuration` | `Duration` | `120 seconds` | How long the leader lock is held |
-| `leaderMaintenanceInterval` | `Duration` | `60 seconds` | How often the leader renews lock & purges expired rows |
-| `backoffMin` | `Duration` | `60 seconds` | Minimum delay before re‑trying leader election |
-| `backoffMax` | `Duration` | `240 seconds` | Maximum delay before re‑trying leader election |
+| Property                    | Type             | Default       | Meaning                                                |
+| --------------------------- | ---------------- | ------------- | ------------------------------------------------------ |
+| `evictionPolicy`            | `EvictionPolicy` | `LRU`         | Eviction strategy applied when maxSize is exceeded.    |
+| `maxSize`                   | `int`            | `10 000`      | Hard limit for entries per region                      |
+| `ttl`                       | `Duration`       | `5 minutes`   | Time‑to‑live for an entry                              |
+| `prefix`                    | `String`         | `"jpa:"`      | Region name prefix that targets `JpaCacheManager`      |
+| `leaderLeaseDuration`       | `Duration`       | `120 seconds` | How long the leader lock is held                       |
+| `leaderMaintenanceInterval` | `Duration`       | `60 seconds`  | How often the leader renews lock & purges expired rows |
+| `backoffMin`                | `Duration`       | `60 seconds`  | Minimum delay before re‑trying leader election         |
+| `backoffMax`                | `Duration`       | `240 seconds` | Maximum delay before re‑trying leader election         |
 
-### Common tweaks
+### Common Tweaks
 
 ```java
 // Change eviction algorithm
