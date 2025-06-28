@@ -59,6 +59,8 @@ class JpaCacheConfig {
 }
 ```
 
+### Liquibase
+
 *The built-in Liquibase changelog `classpath:/db/changelog/jdbc-cache-changelog.yaml` creates the tables automatically. Remember to include this changelog in your master Liquibase changelog, for example:*
 
 ```yaml
