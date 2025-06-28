@@ -15,7 +15,7 @@
 **Gradle**
 
 ```groovy
-implementation "io.github.admiralxy:jpa-cache-core:1.0.7"
+implementation "io.github.admiralxy:jpa-cache-core:<!-- actual version -->"
 ```
 
 ### Minimal Spring Configuration
