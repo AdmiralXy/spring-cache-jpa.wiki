@@ -1,6 +1,6 @@
 # Quick start
 
-### 1 — Add dependency
+### Add dependency
 
 Maven
 ```xml
@@ -16,7 +16,7 @@ Gradle
 implementation "io.github.admiralxy:jpa-cache-core:1.0.7"
 ```
 
-### 2 — Minimal Spring configuration
+### Minimal Spring configuration
 
 ```java
 @Configuration
@@ -59,7 +59,7 @@ class JpaCacheConfig {
 
 *The built‑in Liquibase changelog `classpath:/db/changelog/jdbc-cache-changelog.yaml` creates the tables automatically.*
 
-### 3 — Use it
+### Use it
 
 ```java
 @Cacheable(value = "jpa:users", key = "#userId")
