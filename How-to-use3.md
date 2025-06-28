@@ -1,6 +1,6 @@
 # Configuration
 
-### Default values
+### Values
 
 All properties live in `JpaCacheSettings` (builder pattern). Defaults are shown:
 
